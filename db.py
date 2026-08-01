@@ -1,17 +1,16 @@
 import mysql.connector
-from mysql.connector import Error
+import os
+from dotenv import load_dotenv
 
-try:
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Aarish@123",
-        database="expense_tracker"
-    )
+load_dotenv()
 
-    if conn.is_connected():
-        cursor = conn.cursor()
-        print("Database Connected Successfully!")
+conn = mysql.connector.connect(
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME")
+)
 
-except Error as e:
-    print("Database Connection Failed:", e)
+cursor = conn.cursor()
+
+print("Database Connected Successfully!")
